@@ -1,14 +1,18 @@
 class Beer:
+    # Contador de classe para a ordem de cadastro
     contador: int = 1
 
-    def __init__(self, nome: str, teor: float, volume: int, tipo: str, estilo: str) -> None:
+    def __init__(self, id_cerveja: int, nome: str, teor: float, volume: int, tipo: str, estilo: str) -> None:
+        self.id = id_cerveja # Será usado para a IA
+        
         self.__nome = nome
-        self.__codigo = Beer.contador
+        self.__ordem_cadastro = Beer.contador # Código sequencial interno
         Beer.contador += 1
+        
         self.__teor = teor
         self.__volume = volume
         self.__tipo = tipo
-        self.__estilo = estilo
+        self.__estilo = estilo 
 
     @property
     def nome(self) -> str:
@@ -19,12 +23,12 @@ class Beer:
         self.__nome = novo_nome
 
     @property
-    def codigo(self) -> int:
-        return self.__codigo
+    def ordem_cadastro(self) -> int:
+        return self.__ordem_cadastro
 
-    @codigo.setter
-    def codigo(self, novo_codigo: int) -> None:
-        self.__codigo = novo_codigo
+    @ordem_cadastro.setter
+    def ordem_cadastro(self, nova_ordem_cadastro: int) -> None:
+        self.__ordem_cadastro = nova_ordem_cadastro
 
     @property
     def teor(self) -> float:
@@ -58,12 +62,19 @@ class Beer:
     def estilo(self, novo_estilo: str) -> None:
         self.__estilo = novo_estilo
 
-
-    # Testar esse
-    def __str__(self):
-        return f'{self.__class__.__name__}: {'\n'.join(f[f'{chave} = {valor}' 
-                for chave, valor in self.__dict__.items()])}'
-
     def __str__(self) -> str:
-        return (f'Código: {self.codigo} \nCerveja: {self.nome} \nTeor Alcólico: {self.teor}% \nVolume:'
-                f' {self.volume}ml \nTipo: {self.tipo} \nEstilo: {self.estilo}'.title())
+        # Inicia a string com o nome da classe
+        output = f'--- {self.__class__.__name__} ---\n'
+        
+        # Pega o nome da classe para ajudar a limpar as chaves privadas (Name Mangling)
+        class_name_prefix = f'_{self.__class__.__name__}'
+        
+        # Itera sobre o dicionário de atributos do objeto
+        for chave, valor in self.__dict__.items():
+            # Limpa o nome da chave para exibição
+            chave_limpa = chave.replace(class_name_prefix, '').lstrip('_').replace('_', ' ')
+            
+            # Adiciona a linha formatada (Chave: Valor)
+            output += f'{chave_limpa.title()}: {valor}\n'
+            
+        return output

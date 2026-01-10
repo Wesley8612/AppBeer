@@ -1,9 +1,22 @@
 # Arquivos de cache do Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
 # Ambiente virtual 
 .venv/
+.venv1/
+venv/
+env/
 
 # Arquivos da IDE
 .idea/
+.vscode/
+.history/
+
+# Arquivos de sistema e segurança
+.env
+*.log
+.DS_Store
+Thumbs.db

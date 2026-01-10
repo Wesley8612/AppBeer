@@ -1,6 +1,7 @@
-from models.beer import Beer
-from models.reviews import Review
-from models.user import User
+from AppBeerPy.models.beer import Beer
+from AppBeerPy.models.reviews import Review
+from AppBeerPy.models.user import User
+
 
 cerveja: Beer = Beer('Baden', 5, 473, 'Artesanal', 'Lager')
 print(cerveja)

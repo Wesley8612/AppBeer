@@ -1,21 +1,36 @@
-from models.beer import Beer
-from main import cervejas, mostrar_listagem
 from time import sleep
-from utils.validators import email_valido, senha_valida
-import re
 from datetime import date
+import re
+
+from AppBeerPy.models.beer import Beer
+from AppBeerPy.models.reviews import Review
+from AppBeerPy.utils.validators import email_valido, senha_valida
 
 
 class User:
+    # 1. Adicionar o ID e o contador
+    contador: int = 1
 
     def __init__(self, nome: str, email: str, senha: str, data_nascimento: date, genero: str ) -> None:
+        self.__id = User.contador # ID único do usuário para usar na IA
+        User.contador += 1
+        self.avaliacoes: list[Review] = []
+        
         self.__nome = nome
         self.__email = email
         self.__senha = senha
         self.__data_nascimento = data_nascimento 
         self.__genero = genero
-        self.avaliacoes = [] # lista para armazenar avaliações feitas pelo usuário.
+        
 
+    @property
+    def id(self) -> int:
+        return self.__id
+
+    @id.setter
+    def id(self, novo_id: int) -> None:
+        self.__id = novo_id
+        
     @property
     def nome(self) -> str:
         return self.__nome
@@ -45,8 +60,8 @@ class User:
         return self.__data_nascimento
 
     @data_nascimento.setter
-    def nome(self, nova_data_nascimento: str) -> None:
-        self.__data_nascimento = nova_data_nascimento
+    def data_nascimento(self, nova_data_nascimento: str) -> None:
+        self.__data_nascimento = nova_data_nascimento 
 
     @property
     def genero(self) -> str:
@@ -57,60 +72,49 @@ class User:
         self.__genero = novo_genero
 
 
-    def avaliar_cerveja(self) -> None:
-        from models.reviews import Review # Deixar aqui, por enquanto para evitar erros.
-        """ Esta função deve pedir ao usuário o nome da cerveja e através dela, vai atribuir uma
-        nota e também deixar um comentário.
-         """
+    def avaliar_cerveja(self, cervejas_cadastradas: list[Beer], mostrar_listagem_func) -> None:
         print('============= AppBeer ===============')
         print('======== Avaliação de Cervejas ======')
+
+        mostrar_listagem_func()
+
         try:
-            print(mostrar_listagem())
-            avalia: int = int(input('Digite o código da Cerveja que deseja avaliar: '))
+            avalia = int(input('Digite o ID da Cerveja que deseja avaliar: '))
         except ValueError:
-            print('Código inválido! Tente novamente!')
+            print('ID inválido! Tente novamente!')
             sleep(2)
             return
 
-        # Procurando cerveja pelo código
-        cerveja_escolhida = None
-
-        for cerveja in cervejas:
-            if cerveja.codigo == avalia:
-                cerveja_escolhida = cerveja
-                break
+        cerveja_escolhida = next(
+            (c for c in cervejas_cadastradas if c.id == avalia), None
+        )
 
         if cerveja_escolhida is None:
             print('Cerveja não encontrada!')
+            sleep(2)
             return
 
         try:
-            nota: int = int(input(f'Digite uma nota de 0 a 5 para a {cerveja_escolhida.nome}: '))
-            if nota < 0 or nota > 5:
-                print('Nota inválida! Ela deve estar entre 0 a 5!')
-                return
-        except ValueError:
-            print('Valor inválido! A nota deve ser um número inteiro!')
-            return
+            nota = int(input(f'Digite uma nota de 0 a 5 para a {cerveja_escolhida.nome}: '))
+            comentario = input('Escreva seu comentário: ').strip()
 
-        comentario: str = input('Escreva seu comentário: ').strip()
-        if not comentario:
-            print('É obrigatório deixar o comentário para completar a avaliação!')
-            return
+            review = Review(
+                id_usuario=self.id,
+                id_cerveja=cerveja_escolhida.id,
+                nota=nota,
+                comentario=comentario
+            )
 
-        # Criei um objeto do tipo Review para colocar todas as características de uma review.
-        review = Review(user=self, beer=cerveja_escolhida, nota=nota,comentario=comentario)
+            self.avaliacoes.append(review)
+            print('Avaliação registrada com sucesso!')
 
-        self.avaliacoes.append(review)
+        except ValueError as e:
+            print(e)
 
-        print('Avaliação registrada com sucesso!')
         sleep(2)
 
 
-    def listar_avaliacoes(self) -> None:
-        """ Esta função vai pegar todas as avaliações feitas buscando por cervejas, ou seja, todas as
-        avaliações de cerveja X, Y, etc.
-        """
+    def listar_avaliacoes(self, todas_cervejas: list[Beer]) -> None:
         print('============= AppBeer ===============')
         print('======== Avaliações do usuário ======')
 
@@ -118,10 +122,22 @@ class User:
             print('Não há avaliações feitas pelo usuário.')
             return
 
+        mapa_cervejas = {c.id: c for c in todas_cervejas}
+
         for review in self.avaliacoes:
-            print('-' * 30)
-            print(review)
-            print('-' * 30)
+            cerveja_info = mapa_cervejas.get(review.id_cerveja)
+
+            print('-' * 40)
+            print(f'Usuário: {self.nome}')
+
+            if cerveja_info:
+                print(f'Cerveja: {cerveja_info.nome} ({cerveja_info.estilo})')
+            else:
+                print(f'Cerveja removida (ID: {review.id_cerveja})')
+
+            print(f'Nota: {review.nota}/5')
+            print(f'Comentário: {review.comentario}')
+            print('-' * 40)
 
 
     def autenticar(self, email: str, senha: str) -> bool:
@@ -165,13 +181,29 @@ class User:
                 print('Senha alterada com sucesso!')
                 sleep(2)
             else:
-                print('Senha não válida! Ela deve conter pelo menos:')
-                print('- 8 caracteres')
-                print('- Uma letra maiúscula')
-                print('- Um número')
-                print('- Um caractere especial (ex: !, @, #, etc)')
+                print('Senha não válida! [Critérios: 8+ caracteres, Maiúscula, Número, Especial]')
+                sleep(3)
                 return
         else:
             print('Senha incorreta!Tente novamente.')
             sleep(2)
             return
+
+    def __str__(self) -> str:
+        output = f'--- {self.__class__.__name__} ---\n'
+        class_name_prefix = f'_{self.__class__.__name__}'
+        
+        for chave, valor in self.__dict__.items():
+            if chave == 'avaliacoes':
+                output += f'Total de Avaliações: {len(valor)}\n'
+                continue
+
+            chave_limpa = chave.replace(class_name_prefix, '').lstrip('_').replace('_', ' ')
+            
+            # Formatação especial para a data
+            if chave_limpa == 'data nascimento' and isinstance(valor, date):
+                valor = valor.strftime('%d/%m/%Y')
+                
+            output += f'{chave_limpa.title()}: {valor}\n'
+            
+        return output

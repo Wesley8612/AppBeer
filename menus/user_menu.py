@@ -1,24 +1,43 @@
-from main import mostrar_listagem
-from models.user import User
+from AppBeerPy.main import mostrar_listagem
+from AppBeerPy.models.user import User
+from AppBeerPy.models.beer import Beer
+from AppBeerPy.services.beer_service import BeerService
 from time import sleep
-from utils.validators import email_valido, senha_valida, confirmar_entrada, autenticar, data_nascimento_valida
+from AppBeerPy.utils.validators import (
+    email_valido,
+    senha_valida,
+    confirmar_entrada,
+    autenticar,
+    data_nascimento_valida
+)
 from datetime import date
+
+
 
 LOGO: str = ' AppBeer '
 usuarios = []
 
 
-def main_usuario() -> None:
-    usuario = User('Wesley', 'wesley-123@hotmail.com', '123456')
-    menu_usuario(usuario)
+def main_usuario():
+    usuario = User(
+        'Wesley',
+        'wesley-123@hotmail.com',
+        '123456',
+        date(1999, 5, 20),
+        'M'
+    )
 
-def menu_usuario(usuario) -> None:
+    beer_service = BeerService()
+
+    menu_usuario(usuario, beer_service)
+
+def menu_usuario(usuario, beer_service: BeerService) -> None:
     while True:
         print(f'{LOGO:=^31}')
         print('=' * 31)
         print('O que deseja fazer? ')
         print('1 - Avaliar Cerveja')
-        print('2 - Mostrar  avaliações')
+        print('2 - Mostrar avaliações')
         print('3 - Listagem de cervejas cadastradas')
         print('4 - Criar conta')
         print('5 - Acessar conta')
@@ -27,26 +46,41 @@ def menu_usuario(usuario) -> None:
 
         try:
             opcao: int = int(input())
+
             if opcao == 1:
-                usuario.avaliar_cerveja()
+                usuario.avaliar_cerveja(
+                    beer_service.listar(),
+                    mostrar_listagem
+                )
+
             elif opcao == 2:
-                usuario.listar_avaliacoes()
+                usuario.listar_avaliacoes(
+                    beer_service.listar()
+                )
+
             elif opcao == 3:
-                mostrar_listagem()
+                mostrar_listagem(
+                    beer_service.listar()
+                )
+
             elif opcao == 4:
                 criar_conta()
+
             elif opcao == 5:
                 acessar_conta()
+
             elif opcao == 6:
                 print('Obrigado por usar o AppBeer!')
-                sleep(3)
+                sleep(1)
                 exit(0)
+
             else:
-                print('Opção inválida!Tente novamente.')
-                sleep(2)
+                print('Opção inválida! Tente novamente.')
+                sleep(1)
+
         except ValueError:
-                print('Opção Inválida! Tente novamente.')
-                sleep(2)
+            print('Opção inválida! Digite um número.')
+            sleep(1)
 
 def autenticar_usuario(email, senha):
     """Função que recebe o email e senha do usuário e confere na lista(por enquanto) se 
