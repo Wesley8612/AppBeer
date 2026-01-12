@@ -30,7 +30,6 @@ class RecommenderSystem:
         for beer_id, ratings in beer_ratings.items():
             if ratings:
                 average = sum(ratings) / len(ratings)
-                # Opcional: Critério de Votos Mínimos(Ex: só conta se tiver >= 3 votos)
                 if len(ratings) >= 3: 
                     beer_averages[beer_id] = average
         

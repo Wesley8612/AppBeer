@@ -91,7 +91,6 @@ def simular_dados_iniciais():
 
         print("Dados simulados carregados.")
 
-        # Delay apenas visual (pode ser interrompido com segurança)
         sleep(1)
 
     except KeyboardInterrupt:
@@ -101,7 +100,7 @@ def simular_dados_iniciais():
 
 
 # =========================================================================
-# FUNÇÕES DE UTILIDADE E INTEGRAÇÃO COM A IA
+# FUNÇÕES DE INTEGRAÇÃO COM A IA
 # =========================================================================
 
 def mostrar_listagem_simples(lista_cervejas: List[Beer]) -> str:
@@ -279,21 +278,52 @@ def cadastrar_cerveja() -> None:
     print('     Cadastro de Ceveja')
     print('=' * 31)
 
-    nome: str = input('Informe o nome da cerveja: ')
+    while True:
+        nome: str = input('Informe o nome da cerveja: ').strip()
+        if nome == '':
+            print('O preenchimento do nome é obrigatório!')
+            sleep(2)
+        else:
+            break
     
-    # Leitura e validação dos campos
-    try:
-        teor: float = float(input('Informe o teor alcólico da cerveja: ').strip())
-        volume: int = int(input('Informe o volume da cerveja (em ml):').strip())
-    except ValueError:
-        print('Valor inválido para teor/volume! Tente novamente.')
-        sleep(2)
-        return
+    while True:
+        try:
+            teor: float = float(input('Informe o teor alcólico da cerveja: ').strip())
+            break
+        except ValueError:
+            print('Digite apenas números!')
 
-    tipo: str = input('Informe o tipo de cerveja (artesanal ou comum): ').strip()
-    estilo: str = input('Informe o estilo da cerveja (Lager, Pale Ale, IPA, etc): ').strip()
+    while True:
+        try:
+            volume: float = float(input('Informe o volume da cerveja (em ml): ').strip())
+            break
+        except ValueError:
+            print('Digite apenas números!')
+            sleep(2)
 
-    # CRUCIAL: Passar o ID ÚNICO (chave da IA)
+    while True:
+        tipo: str = input('Informe o tipo de cerveja (Artesanal ou Comum): ').strip().lower()
+        
+        if tipo == '':
+            print('O preenchimento do tipo é obrigatório!')
+            sleep(2)
+            continue
+        
+        if tipo not in ('artesanal', 'comum'):
+            print('O tipo deve ser "Artesanal" ou "Comum!"')
+            sleep(2)
+            continue
+        break
+
+    while True:
+        estilo: str = input('Informe o estilo da cerveja (Lager, Pale Ale, IPA, etc): ').strip()
+        if estilo == '':
+            print('O preenchimento do estilo é obrigatório!')
+            sleep(2)
+        else:
+            break
+
+    # CRUCIAL: Passando o ID ÚNICO (chave da IA)
     cerveja: Beer = Beer(
         id_cerveja=cerveja_id_counter, 
         nome=nome, 
@@ -364,11 +394,10 @@ def editar_cerveja() -> None:
         else:
             print(f"Cerveja com o ID '{edita_id}' não encontrado.")
             sleep(2)
-            return # Sai do loop após a falha
+            return
 
 
 def menu_edicao(cerveja: Beer) -> None:
-    # REINSERINDO SUA LÓGICA DE EDIÇÃO
     while True:
         print('O que deseja mudar?')
         print('1 - Nome')
@@ -463,7 +492,6 @@ def mostrar_listagem(cervejas: List[Beer]) -> None:
         print('--------------------')
 
 if __name__ == '__main__':
-    # 1. Carregar os dados de teste para a IA
+    # carrega os dados de teste para a IA
     simular_dados_iniciais()
-    # 2. Iniciar o menu principal
     menu()
