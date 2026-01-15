@@ -2,17 +2,17 @@ class Beer:
     # Contador de classe para a ordem de cadastro
     contador: int = 1
 
-    def __init__(self, id_cerveja: int, nome: str, teor: float, volume: int, tipo: str, estilo: str) -> None:
-        self.id = id_cerveja # Será usado para a IA
+    def __init__(self, nome: str, teor: float, volume: int, tipo: str, estilo: str) -> None:
         
-        self.__nome = nome
+        self.id = Beer.contador
         self.__ordem_cadastro = Beer.contador # Código sequencial interno
         Beer.contador += 1
         
+        self.__nome = nome
         self.__teor = teor
         self.__volume = volume
-        self.__tipo = tipo
-        self.__estilo = estilo 
+        self.__tipo = tipo.strip().title()
+        self.__estilo = estilo.strip().title()
 
     @property
     def nome(self) -> str:
@@ -26,16 +26,14 @@ class Beer:
     def ordem_cadastro(self) -> int:
         return self.__ordem_cadastro
 
-    @ordem_cadastro.setter
-    def ordem_cadastro(self, nova_ordem_cadastro: int) -> None:
-        self.__ordem_cadastro = nova_ordem_cadastro
-
     @property
     def teor(self) -> float:
         return self.__teor
 
     @teor.setter
     def teor(self, novo_teor: float) -> None:
+        if novo_teor <= 0:
+            raise ValueError('Teor alcoólico deve ser positivo.')
         self.__teor = novo_teor
 
     @property
@@ -44,6 +42,8 @@ class Beer:
 
     @volume.setter
     def volume(self, novo_volume: int) -> None:
+        if novo_volume <= 0:
+            raise ValueError('Volume deve ser positivo.')
         self.__volume = novo_volume
 
     @property
@@ -52,7 +52,7 @@ class Beer:
 
     @tipo.setter
     def tipo(self, novo_tipo: str) -> None:
-        self.__tipo = novo_tipo
+        self.__tipo = novo_tipo.strip().title()
 
     @property
     def estilo(self) -> str:
@@ -60,7 +60,7 @@ class Beer:
 
     @estilo.setter
     def estilo(self, novo_estilo: str) -> None:
-        self.__estilo = novo_estilo
+        self.__estilo = novo_estilo.strip().title()
 
     def __str__(self) -> str:
         # Inicia a string com o nome da classe

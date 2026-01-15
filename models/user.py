@@ -76,41 +76,48 @@ class User:
         print('============= AppBeer ===============')
         print('======== Avaliação de Cervejas ======')
 
-        mostrar_listagem_func()
+        mostrar_listagem_func(cervejas_cadastradas)
 
-        try:
-            avalia = int(input('Digite o ID da Cerveja que deseja avaliar: '))
-        except ValueError:
-            print('ID inválido! Tente novamente!')
-            sleep(2)
-            return
+    # Loop só para escolher a cerveja
+        while True:
+            try:
+                avalia = int(input('Digite o ID da Cerveja que deseja avaliar: '))
+            except ValueError:
+                print('ID inválido! Digite apenas números.')
+                continue
 
-        cerveja_escolhida = next(
-            (c for c in cervejas_cadastradas if c.id == avalia), None
+            cerveja_escolhida = next(
+                (c for c in cervejas_cadastradas if c.id == avalia),
+            None
         )
 
-        if cerveja_escolhida is None:
-            print('Cerveja não encontrada!')
-            sleep(2)
-            return
+            if cerveja_escolhida is None:
+                print('Cerveja não encontrada! Tente novamente.')
+            else:
+                break
 
-        try:
-            nota = int(input(f'Digite uma nota de 0 a 5 para a {cerveja_escolhida.nome}: '))
-            comentario = input('Escreva seu comentário: ').strip()
+    # Loop para nota
+        while True:
+            try:
+                nota = int(input(f'Digite uma nota de 0 a 5 para {cerveja_escolhida.nome}: '))
+                if not 0 <= nota <= 5:
+                    print('A nota deve estar entre 0 e 5.')
+                    continue
+                break
+            except ValueError:
+                print('Digite apenas números para a nota.')
 
-            review = Review(
-                id_usuario=self.id,
-                id_cerveja=cerveja_escolhida.id,
-                nota=nota,
-                comentario=comentario
-            )
+        comentario = input('Escreva seu comentário: ').strip()
 
-            self.avaliacoes.append(review)
-            print('Avaliação registrada com sucesso!')
+        review = Review(
+            id_usuario=self.id,
+            id_cerveja=cerveja_escolhida.id,
+            nota=nota,
+            comentario=comentario
+    )
 
-        except ValueError as e:
-            print(e)
-
+        self.avaliacoes.append(review)
+        print('Avaliação registrada com sucesso!')
         sleep(2)
 
 

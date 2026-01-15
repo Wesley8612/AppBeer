@@ -15,7 +15,7 @@ cervejas: List[Beer] = []
 usuarios: List[User] = []
 avaliacoes: List[Review] = []
 
-# Contador global para o ID ÚNICO da Cerveja (Chave da IA)
+# Contador global para o ID ÚNICO da Cerveja (para IA)
 cerveja_id_counter: int = 1 
 
 # FUNÇÕES DE SIMULAÇÃO DE DADOS
@@ -32,8 +32,7 @@ def simular_dados_iniciais():
         User.contador = 1
 
         # ----------------------------------------------------
-        # 1. CERVEJAS
-        # ----------------------------------------------------
+        # CERVEJAS
         c1 = Beer(id_cerveja=101, nome="Super-Amarga IPA", teor=7.0, volume=473, tipo="Artesanal", estilo="IPA")
         c2 = Beer(id_cerveja=102, nome="Refrescante Lager", teor=4.5, volume=355, tipo="Comum", estilo="Lager")
         c3 = Beer(id_cerveja=103, nome="Lupulada Session IPA", teor=4.0, volume=500, tipo="Artesanal", estilo="IPA")
@@ -43,8 +42,7 @@ def simular_dados_iniciais():
         cervejas.extend([c1, c2, c3, c4, c5])
 
         # ----------------------------------------------------
-        # 2. USUÁRIOS
-        # ----------------------------------------------------
+        #  USUÁRIOS
         u1 = User(
             nome="João (Ama IPA)",
             email="joao@a.com",
@@ -72,8 +70,8 @@ def simular_dados_iniciais():
         usuarios.extend([u1, u2, u3])
 
         # ----------------------------------------------------
-        # 3. AVALIAÇÕES (HISTÓRICO DA IA)
-        # ----------------------------------------------------
+        #  AVALIAÇÕES (HISTÓRICO DA IA)
+      
         # João (u1) gosta de IPA, não gosta de Lager
         avaliacoes.append(Review(id_usuario=u1.id, id_cerveja=c1.id, nota=5, comentario="Melhor IPA!"))
         avaliacoes.append(Review(id_usuario=u1.id, id_cerveja=c3.id, nota=4, comentario="Boa, mas suave."))
@@ -98,10 +96,8 @@ def simular_dados_iniciais():
         sys.exit(0)
 
 
-
-# =========================================================================
 # FUNÇÕES DE INTEGRAÇÃO COM A IA
-# =========================================================================
+
 
 def mostrar_listagem_simples(lista_cervejas: List[Beer]) -> str:
     """ Uma listagem simplificada (ID, Nome, Estilo) para o menu de Avaliação. """
@@ -145,14 +141,14 @@ def demonstrar_recomendacao_ia():
     if user_logado is None:
         return
         
-    # 1. Instanciar o Sistema de Recomendação
+    # Instanciando o Sistema de Recomendação
     sistema_ia = RecommenderSystem(todas_cervejas=cervejas, todas_avaliacoes=avaliacoes)
 
-    # 2. Chamar o Algoritmo de Filtragem Baseada em Conteúdo
+    # Chamando o Algoritmo de Filtragem Baseada em Conteúdo
     print(f"\n--- IA: Recomendação Personalizada para {user_logado.nome} ---")
     recomendacoes_ids = sistema_ia.recommend_by_content(id_usuario=user_logado.id, top_n=3)
     
-    # 3. Se a IA falhar (Cold Start ou sem opções), chama o Fallback
+    # Se a IA falhar (Cold Start ou sem opções), chama o Fallback
     if not recomendacoes_ids:
         print("A IA não encontrou recomendações personalizadas. Chamando Fallback (Populares):")
         recomendacoes_ids = sistema_ia.recommend_popular_beers(top_n=3)
@@ -200,7 +196,7 @@ def menu_usuario_ia() -> None:
             elif opcao == 2:
                 user_logado = login_usuario()
                 if user_logado:
-                    # A função avaliar_cerveja (em User) usa a lista cervejas e a função de listagem
+                    # A função avaliar_cerveja usa a lista cervejas e a função de listagem
                     user_logado.avaliar_cerveja(cervejas, mostrar_listagem_simples)
                     
             elif opcao == 3:
@@ -215,7 +211,7 @@ def menu_usuario_ia() -> None:
             print('Opção inválida!')
             sleep(2)
 
-# FUNÇÕES DO MENU PRINCIPAL (GERENCIAMENTO DE ITENS)
+# FUNÇÕES DO MENU PRINCIPAL
 
 def menu() -> None:
     while True:
@@ -247,7 +243,7 @@ def menu() -> None:
                 consultar_cerveja()
 
             elif opcao == 5:
-                mostrar_listagem()
+                mostrar_listagem(cervejas)
 
             elif opcao == 6:
                 menu_usuario_ia()
@@ -323,7 +319,7 @@ def cadastrar_cerveja() -> None:
         else:
             break
 
-    # CRUCIAL: Passando o ID ÚNICO (chave da IA)
+    # CRUCIAL: Passando o ID ÚNICO (para IA)
     cerveja: Beer = Beer(
         id_cerveja=cerveja_id_counter, 
         nome=nome, 
@@ -406,7 +402,6 @@ def menu_edicao(cerveja: Beer) -> None:
         print('4 - Tipo')
         print('5 - Estilo')
         print('6 - Voltar ao menu anterior')
-        print('Digite a opção: ')
 
 
         try:
