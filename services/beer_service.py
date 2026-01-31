@@ -8,10 +8,10 @@ class BeerService:
 
         # Pré-cadastradas (por enquanto)
         self._cervejas.append(
-            Beer("IPA", "Marca X", 6.5, 355, "Ale", "IPA")
+            Beer("Baden", 6.5, 355, "artesanal", "IPA")
         )
         self._cervejas.append(
-            Beer("Baden", "Baden Baden", 5.2, 600, "Ale", "Pilsen")
+            Beer("Backer", 5.2, 600, "comum", "Pilsen")
         )
 
     def listar(self) -> List[Beer]:

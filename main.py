@@ -33,11 +33,11 @@ def simular_dados_iniciais():
 
         # ----------------------------------------------------
         # CERVEJAS
-        c1 = Beer(id_cerveja=101, nome="Super-Amarga IPA", teor=7.0, volume=473, tipo="Artesanal", estilo="IPA")
-        c2 = Beer(id_cerveja=102, nome="Refrescante Lager", teor=4.5, volume=355, tipo="Comum", estilo="Lager")
-        c3 = Beer(id_cerveja=103, nome="Lupulada Session IPA", teor=4.0, volume=500, tipo="Artesanal", estilo="IPA")
-        c4 = Beer(id_cerveja=104, nome="Pilsen Leve", teor=4.0, volume=355, tipo="Comum", estilo="Lager")
-        c5 = Beer(id_cerveja=105, nome="Stout de Café (Neutro)", teor=6.0, volume=330, tipo="Artesanal", estilo="Stout")
+        c1 = Beer(nome="Super-Amarga IPA", teor=7.0, volume=473, tipo="Artesanal", estilo="IPA")
+        c2 = Beer(nome="Refrescante Lager", teor=4.5, volume=355, tipo="Comum", estilo="Lager")
+        c3 = Beer(nome="Lupulada Session IPA", teor=4.0, volume=500, tipo="Artesanal", estilo="IPA")
+        c4 = Beer(nome="Pilsen Leve", teor=4.0, volume=355, tipo="Comum", estilo="Lager")
+        c5 = Beer(nome="Stout de Café (Neutro)", teor=6.0, volume=330, tipo="Artesanal", estilo="Stout")
 
         cervejas.extend([c1, c2, c3, c4, c5])
 

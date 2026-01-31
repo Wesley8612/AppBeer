@@ -141,10 +141,16 @@ def criar_conta():
         senha: str = input('Digite um senha: ')
         if senha_valida(senha):
             print('Aguarde...')
-            sleep(2)
+            sleep(1)
             break
         else:
             print('Senha inválida!')
+            print('A senha deve ter:' \
+            '- no mínimo 8 caracteres;\n' \
+            '- pelo menos uma letra maiúscula;\n' \
+            '- pelo menos um caractere especial;\n' \
+            '- pelo menos um número.')
+            sleep(3)
     
     while True:
         data_nascimento: date = input('Digite a data de nascimento: (DD/MM/AAAA)')
