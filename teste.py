@@ -1,29 +1,65 @@
+from datetime import date
+
 from AppBeerPy.models.beer import Beer
 from AppBeerPy.models.reviews import Review
 from AppBeerPy.models.user import User
 
 
-cerveja: Beer = Beer('Baden', 5, 473, 'Artesanal', 'Lager')
-print(cerveja)
+beer: Beer = Beer(
+    name='Baden',
+    alcohol_content=5,
+    volume=473,
+    beer_type='Artesanal',
+    style='Lager'
+)
+
+print(beer)
 print('\n')
 
-usuario = User('João', 'João123@hotmail.com', 'João123')
 
-#email_digitado = input('Email: ')
-#senha_digitada = input('Senha: ')
+user = User(
+    name='João',
+    email='joao123@hotmail.com',
+    password='João123',
+    birth_date=date(2000, 1, 1),
+    gender='M'
+)
 
-#if usuario.autenticar(email_digitado, senha_digitada):
-   # print('Deu certo!')
-#else:
-    #print('Email ou senha incorretos!')
+# email_input = input('Email: ')
+# password_input = input('Senha: ')
 
-#usuario.mudar_email()
-#usuario.mudar_senha()
+# if user.authenticate(email_input, password_input):
+#     print('Deu certo!')
+# else:
+#     print('Email ou senha incorretos!')
+
+# user.change_email()
+# user.change_password()
+
 
 # Teste classe Review
 
-usuario1 = User('Beethoven', 'beethoven123@gmail.com',  '12345')
-cerveja1 = Beer('Laut', 5.5, 600, 'artesanal', 'lager')
+user1 = User(
+    name='Beethoven',
+    email='beethoven123@gmail.com',
+    password='12345',
+    birth_date=date(2000, 1, 1),
+    gender='M'
+)
 
-review = Review(usuario1, cerveja1, 5 , 'Leve e agradável')
+beer1 = Beer(
+    name='Laut',
+    alcohol_content=5.5,
+    volume=600,
+    beer_type='artesanal',
+    style='lager'
+)
+
+review = Review(
+    user_id=user1.id,
+    beer_id=beer1.id,
+    rating=5,
+    comment='Leve e agradável'
+)
+
 print(review)

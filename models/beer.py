@@ -1,80 +1,90 @@
 class Beer:
     # Contador de classe para a ordem de cadastro
-    contador: int = 1
+    counter: int = 1
 
-    def __init__(self, nome: str, teor: float, volume: int, tipo: str, estilo: str) -> None:
-        
-        self.id = Beer.contador
-        self.__ordem_cadastro = Beer.contador # Código sequencial interno
-        Beer.contador += 1
-        
-        self.__nome = nome
-        self.__teor = teor
+    def __init__(
+        self,
+        name: str,
+        alcohol_content: float,
+        volume: int,
+        beer_type: str,
+        style: str
+    ) -> None:
+
+        self.id = Beer.counter
+        self.__registration_order = Beer.counter  # Código sequencial interno
+        Beer.counter += 1
+
+        self.__name = name
+        self.__alcohol_content = alcohol_content
         self.__volume = volume
-        self.__tipo = tipo.strip().title()
-        self.__estilo = estilo.strip().title()
+        self.__beer_type = beer_type.strip().title()
+        self.__style = style.strip().title()
 
     @property
-    def nome(self) -> str:
-        return self.__nome
+    def name(self) -> str:
+        return self.__name
 
-    @nome.setter
-    def nome(self, novo_nome: str) ->None:
-        self.__nome = novo_nome
-
-    @property
-    def ordem_cadastro(self) -> int:
-        return self.__ordem_cadastro
+    @name.setter
+    def name(self, new_name: str) -> None:
+        self.__name = new_name
 
     @property
-    def teor(self) -> float:
-        return self.__teor
+    def registration_order(self) -> int:
+        return self.__registration_order
 
-    @teor.setter
-    def teor(self, novo_teor: float) -> None:
-        if novo_teor <= 0:
+    @property
+    def alcohol_content(self) -> float:
+        return self.__alcohol_content
+
+    @alcohol_content.setter
+    def alcohol_content(self, new_alcohol_content: float) -> None:
+        if new_alcohol_content <= 0:
             raise ValueError('Teor alcoólico deve ser positivo.')
-        self.__teor = novo_teor
+
+        self.__alcohol_content = new_alcohol_content
 
     @property
     def volume(self) -> int:
         return self.__volume
 
     @volume.setter
-    def volume(self, novo_volume: int) -> None:
-        if novo_volume <= 0:
+    def volume(self, new_volume: int) -> None:
+        if new_volume <= 0:
             raise ValueError('Volume deve ser positivo.')
-        self.__volume = novo_volume
+
+        self.__volume = new_volume
 
     @property
-    def tipo(self) -> str:
-        return self.__tipo
+    def beer_type(self) -> str:
+        return self.__beer_type
 
-    @tipo.setter
-    def tipo(self, novo_tipo: str) -> None:
-        self.__tipo = novo_tipo.strip().title()
+    @beer_type.setter
+    def beer_type(self, new_beer_type: str) -> None:
+        self.__beer_type = new_beer_type.strip().title()
 
     @property
-    def estilo(self) -> str:
-        return self.__estilo
+    def style(self) -> str:
+        return self.__style
 
-    @estilo.setter
-    def estilo(self, novo_estilo: str) -> None:
-        self.__estilo = novo_estilo.strip().title()
+    @style.setter
+    def style(self, new_style: str) -> None:
+        self.__style = new_style.strip().title()
 
     def __str__(self) -> str:
         # Inicia a string com o nome da classe
         output = f'--- {self.__class__.__name__} ---\n'
-        
+
         # Pega o nome da classe para ajudar a limpar as chaves privadas (Name Mangling)
         class_name_prefix = f'_{self.__class__.__name__}'
-        
+
         # Itera sobre o dicionário de atributos do objeto
-        for chave, valor in self.__dict__.items():
+        for key, value in self.__dict__.items():
+
             # Limpa o nome da chave para exibição
-            chave_limpa = chave.replace(class_name_prefix, '').lstrip('_').replace('_', ' ')
-            
+            key_clean = key.replace(class_name_prefix, '').lstrip('_').replace('_', ' ')
+
             # Adiciona a linha formatada (Chave: Valor)
-            output += f'{chave_limpa.title()}: {valor}\n'
-            
+            output += f'{key_clean.title()}: {value}\n'
+
         return output
