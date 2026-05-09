@@ -29,7 +29,6 @@ def simulate_initial_data() -> None:
         Beer.contador = 1
         User.contador = 1
 
-        # ----------------------------------------------------
         # CERVEJAS
 
         c1 = Beer(
@@ -74,7 +73,6 @@ def simulate_initial_data() -> None:
 
         beers.extend([c1, c2, c3, c4, c5])
 
-        # ----------------------------------------------------
         # USUÁRIOS
 
         u1 = User(
@@ -103,7 +101,6 @@ def simulate_initial_data() -> None:
 
         users.extend([u1, u2, u3])
 
-        # ----------------------------------------------------
         # AVALIAÇÕES
 
         reviews.append(
