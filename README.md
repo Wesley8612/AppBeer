@@ -88,7 +88,7 @@ GitHub:
 https://github.com/Wesley8612
 
 LinkedIn:
-www.linkedin.com/in/wesley-teixeira-medeiros-0682a41a2
+[www.linkedin.com/in/wesley-teixeira-medeiros-0682a41a2](https://www.linkedin.com/in/wesley-teixeira-medeiros-078a3b208/)
 
 ---
 
